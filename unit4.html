@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Automation Tutorial: Unit IV (MS-Access Database) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Office Automation &mdash; Unit IV (MS-Access Database)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked MS-Access Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Live Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: DATA FIELDS, RECORDS, FILES & CREATING TABLES */
+add('Unit IV','1. Data Fields, Records, Files & Creating Tables in MS-Access',
+'<h2>1. Relational Database Hierarchy (Bit &rarr; Field &rarr; Record &rarr; Table &rarr; Database File)</h2>' +
+'<p><b>Microsoft Access</b> is a desktop <b>Relational Database Management System (RDBMS)</b> that stores structured information in related tables and packages all database objects (Tables, Queries, Forms, Reports) inside a single <b><code>.accdb</code></b> file (legacy format: <code>.mdb</code>).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 220" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="20" width="160" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="96" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Data Field (Column)</text>' +
+'<text x="96" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Single Attribute</text>' +
+'<text x="96" y="96" text-anchor="middle" font-size="10" fill="#333">e.g., RegNo, Name,</text>' +
+'<text x="96" y="112" text-anchor="middle" font-size="10" fill="#333">DOB, Marks, Dept</text>' +
+'<text x="96" y="145" text-anchor="middle" font-size="9.5" fill="#1f6b33">Enforces strict Data Type</text>' +
+'<text x="96" y="162" text-anchor="middle" font-size="9.5" fill="#1f6b33">(Number, Short Text, Date)</text>' +
+'<line x1="176" y1="110" x2="202" y2="110" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="202" y="20" width="165" height="180" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="284" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. Record (Row / Tuple)</text>' +
+'<text x="284" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Complete Entity Instance</text>' +
+'<text x="284" y="96" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">{101, "Ananya", "CS", 92}</text>' +
+'<text x="284" y="128" text-anchor="middle" font-size="10" fill="#333">Collection of related fields</text>' +
+'<text x="284" y="145" text-anchor="middle" font-size="10" fill="#333">describing one student</text>' +
+'<text x="284" y="175" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Uniquely ID\'d by Primary Key</text>' +
+'<line x1="367" y1="110" x2="393" y2="110" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="393" y="20" width="160" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="473" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. Table (Relation)</text>' +
+'<text x="473" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Collection of Records</text>' +
+'<text x="473" y="96" text-anchor="middle" font-size="10" fill="#333">e.g., Students Table,</text>' +
+'<text x="473" y="112" text-anchor="middle" font-size="10" fill="#333">Courses Table, Fees Table</text>' +
+'<text x="473" y="148" text-anchor="middle" font-size="9.5" fill="#b36b00">Datasheet View vs.</text>' +
+'<text x="473" y="164" text-anchor="middle" font-size="9.5" fill="#b36b00">Design View</text>' +
+'<line x1="553" y1="110" x2="579" y2="110" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="579" y="20" width="155" height="180" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="656" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">4. Database File</text>' +
+'<text x="656" y="72" text-anchor="middle" font-size="11" font-family="Consolas,monospace" font-weight="bold" fill="#111">College.accdb</text>' +
+'<text x="656" y="98" text-anchor="middle" font-size="10" fill="#333">All Tables + Queries +</text>' +
+'<text x="656" y="114" text-anchor="middle" font-size="10" fill="#333">Forms + Reports +</text>' +
+'<text x="656" y="130" text-anchor="middle" font-size="10" fill="#333">Relationships in 1 file</text>' +
+'</svg>' +
+'<figcaption>Figure 4.1: MS-Access Relational Storage Hierarchy from Data Field &rarr; Record &rarr; Table &rarr; Database File (.accdb).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Creating Tables: Design View vs. Datasheet View &amp; Data Types</h2>' +
+'<p>Tables are created via <code>Create &rarr; Table</code> (opens in <b>Datasheet View</b> for direct typing) or <code>Create &rarr; Table Design</code> (opens in <b>Design View</b> to configure Field Names, Data Types, Field Properties, and the <b>Primary Key</b>).</p>' +
+'<div class="tw"><table>' +
+'<tr><th>MS-Access Data Type</th><th>Storage &amp; Capacity</th><th>Typical Field Use</th></tr>' +
+'<tr><td><b>Short Text</b> (formerly Text)</td><td>Up to <b>255 characters</b></td><td>Names, Roll Numbers, Cities, Phone Numbers, Email IDs</td></tr>' +
+'<tr><td><b>Long Text</b> (formerly Memo)</td><td>Up to ~65,535 characters (rich text)</td><td>Detailed remarks, medical notes, product descriptions</td></tr>' +
+'<tr><td><b>Number &amp; Large Number</b></td><td>1, 2, 4, or 8 bytes (Byte, Integer, Long Integer, Double)</td><td>Age, Quantity, Marks, Exam Scores (used in math calculations)</td></tr>' +
+'<tr><td><b>Date/Time</b></td><td>8 bytes (years 100 to 9999)</td><td>Date of Birth (DOB), Admission Date, Invoice Timestamp</td></tr>' +
+'<tr><td><b>Currency</b></td><td>8 bytes (exact 4 decimal places, no rounding drift)</td><td>Fees, Salary, Product Price, Account Balance</td></tr>' +
+'<tr><td><b>AutoNumber</b></td><td>4 bytes (sequentially increments +1 automatically)</td><td>Unique Employee ID, Receipt No, Primary Key surrogate ID</td></tr>' +
+'<tr><td><b>Yes/No</b></td><td>1 bit (True/False, Yes/No, On/Off)</td><td>HostelRequired, FeesPaid, ActiveStatus checkboxes</td></tr>' +
+'<tr><td><b>Attachment / Hyperlink / OLE</b></td><td>Embedded files, URLs, or linked objects</td><td>Student passport photo, PDF certificate, website link</td></tr>' +
+'</table></div>' +
+
+'<div class="note"><b>Primary Key &amp; Field Properties:</b> A <b>Primary Key</b> (key icon in Design View) uniquely identifies every record in a table—it forbids <b>duplicate values</b> and forbids <b>Null (blank)</b> entries. Field Properties like <i>Field Size</i>, <i>Input Mask</i>, <i>Default Value</i>, <i>Validation Rule</i> (e.g., <code>&gt;=0 And &lt;=100</code>), and <i>Required = Yes</i> enforce data integrity at entry time.</div>' +
+
+pc(
+  ['<b>Eliminates duplicate data (Normalization):</b> Splitting data into related tables via Primary &amp; Foreign Keys prevents redundant storage and update anomalies.',
+   '<b>Built-in data validation:</b> Enforces data types, input masks, and range rules automatically when users enter records.'],
+  ['<b>2 GB file-size ceiling:</b> A single <code>.accdb</code> file cannot exceed 2 gigabytes and slows down beyond ~10–15 concurrent network users compared to SQL Server/MySQL.',
+   '<b>Windows-only desktop software:</b> MS-Access does not run natively on macOS, Linux, or mobile browsers.']
+)
+);
+
+/* TOPIC 2: SORTING, INDEXING & SEARCHING RECORDS */
+add('Unit IV','2. Sorting, Indexing & Searching Records',
+'<h2>1. Sorting Records (Ascending &amp; Descending)</h2>' +
+'<p><b>Sorting</b> temporarily or permanently rearranges table/query records into a logical sequence based on one or more fields (<code>Home &rarr; Sort &amp; Filter</code>):</p>' +
+'<ul>' +
+'<li><b>Ascending Sort (<code>A &rarr; Z</code> / <code>0 &rarr; 9</code> / Oldest &rarr; Newest):</b> Orders text alphabetically, numbers smallest-to-largest, and dates chronologically.</li>' +
+'<li><b>Descending Sort (<code>Z &rarr; A</code> / <code>9 &rarr; 0</code> / Newest &rarr; Oldest):</b> Ranks highest marks first, latest transactions first, or reverse alphabetical order.</li>' +
+'<li><b>Multi-Column Sort:</b> In a Query or Datasheet, sorting by <i>Department (Ascending)</i> and then <i>Marks (Descending)</i> groups students by department and ranks top scorers within each department.</li>' +
+'</ul>' +
+
+'<h2>2. Indexing Data (Accelerating Searches &amp; Joins)</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="335" height="155" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="187" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c0392b">Without Index (Full Table Scan)</text>' +
+'<text x="187" y="74" text-anchor="middle" font-size="10.5" fill="#222">Reads Row 1 &rarr; Row 2 &rarr; ... &rarr; Row 50,000</text>' +
+'<text x="187" y="96" text-anchor="middle" font-size="10.5" fill="#222">sequentially from top to bottom</text>' +
+'<text x="187" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Linear O(N) Time &mdash; Slow on large tables</text>' +
+'<rect x="395" y="20" width="335" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="562" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">With B-Tree Index (Indexed Property)</text>' +
+'<text x="562" y="74" text-anchor="middle" font-size="10.5" fill="#222">Sorted lookup table maps Key &rarr; Record Pointer</text>' +
+'<text x="562" y="96" text-anchor="middle" font-size="10.5" fill="#222">Jumps directly to target row in ~3 steps</text>' +
+'<text x="562" y="132" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">Logarithmic O(log N) Time &mdash; Near Instant</text>' +
+'<text x="562" y="155" text-anchor="middle" font-size="9.5" fill="#444">Options: No | Yes (Duplicates OK) | Yes (No Duplicates)</text>' +
+'</svg>' +
+'<figcaption>Figure 4.2: Full Table Scan vs. B-Tree Indexed Lookup in MS-Access (Configured via Field Properties &rarr; Indexed).</figcaption>' +
+'</figure>' +
+
+'<p>An <b>Index</b> in MS-Access works just like an index at the back of a textbook—Access maintains an internal sorted B-Tree lookup structure of key values and record pointers so searches, sorts, and table joins run dramatically faster. Access automatically indexes every <b>Primary Key</b>.</p>' +
+
+'<h2>3. Searching &amp; Filtering Records (<code>Ctrl + F</code>, Wildcards &amp; Filters)</h2>' +
+'<ul>' +
+'<li><b>Find &amp; Replace (<code>Ctrl + F</code> / <code>Ctrl + H</code>):</b> Searches the active field or entire table for exact matches, start-of-field matches, or any part of a field.</li>' +
+'<li><b>Wildcard Characters in Access Searches:</b> <code>*</code> matches any string of zero or more characters (e.g., <code>Chen*</code> finds <i>Chennai, Chengalpattu</i>), <code>?</code> matches any single character (e.g., <code>B?ll</code> finds <i>Ball, Bell, Bill</i>), and <code>#</code> matches any single numeric digit (<code>0–9</code>).</li>' +
+'<li><b>Filter by Selection &amp; Filter by Form:</b> Right-clicking a cell value (e.g., <code>Dept = "CS"</code>) and clicking <i>Filter by Selection</i> hides all non-matching records without deleting them from the table.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Instant retrieval across tens of thousands of rows:</b> Indexing frequently searched fields (RollNo, Email, City) cuts query and sort times from seconds to milliseconds.',
+   '<b>Non-destructive filtering:</b> Filters temporarily isolate matching records while keeping the underlying table intact.'],
+  ['<b>Slower INSERT/UPDATE/DELETE writes:</b> Every time a record is added, edited, or deleted, MS-Access must update every index on that table—over-indexing every column degrades write speed and increases <code>.accdb</code> file size.']
+)
+);
+
+/* TOPIC 3: DESIGNING QUERIES & REPORTS */
+add('Unit IV','3. Designing Queries & Reports in MS-Access',
+'<h2>1. Designing Queries (Extracting &amp; Transforming Data)</h2>' +
+'<p>A <b>Query</b> is a stored database question that retrieves, filters, sorts, joins, calculates, or updates specific records from one or more tables without duplicating data. Queries are built visually using the <b>Query By Example (QBE) Grid</b> in <b>Query Design View</b> (<code>Create &rarr; Query Design</code>) or written in <b>SQL View</b>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="210" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="125" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Source Table(s)</text>' +
+'<text x="125" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Students &amp; Marks</text>' +
+'<text x="125" y="96" text-anchor="middle" font-size="10" fill="#333">Raw normalized records</text>' +
+'<text x="125" y="114" text-anchor="middle" font-size="10" fill="#333">joined via Primary &amp;</text>' +
+'<text x="125" y="130" text-anchor="middle" font-size="10" fill="#333">Foreign Key links</text>' +
+'<line x1="230" y1="107" x2="265" y2="107" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="265,102 275,107 265,112" fill="#2f8d46"/>' +
+'<rect x="275" y="20" width="225" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="387" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. QBE Query Design Grid</text>' +
+'<text x="387" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">Field:   Name | Dept | Marks</text>' +
+'<text x="387" y="92" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">Sort:         |      | Desc</text>' +
+'<text x="387" y="112" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">Show:     [x] |  [x] |  [x]</text>' +
+'<text x="387" y="132" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#c0392b">Criteria:     | "CS" | >=75</text>' +
+'<text x="387" y="168" text-anchor="middle" font-size="9.5" fill="#555">Same row = AND | "Or:" row = OR</text>' +
+'<line x1="500" y1="107" x2="535" y2="107" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="535,102 545,107 535,112" fill="#2f8d46"/>' +
+'<rect x="545" y="20" width="188" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="639" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">3. Dynaset / Report</text>' +
+'<text x="639" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Live Query Output</text>' +
+'<text x="639" y="96" text-anchor="middle" font-size="10" fill="#333">1. Ananya (CS, 92)</text>' +
+'<text x="639" y="114" text-anchor="middle" font-size="10" fill="#333">2. Vikram (CS, 81)</text>' +
+'<text x="639" y="146" text-anchor="middle" font-size="9.5" fill="#1f6b33">Feeds Formatted Reports</text>' +
+'<text x="639" y="162" text-anchor="middle" font-size="9.5" fill="#1f6b33">with Group Totals &amp; PDF</text>' +
+'</svg>' +
+'<figcaption>Figure 4.3: MS-Access Query By Example (QBE) Grid pipeline from Normalized Tables &rarr; Criteria Filter &rarr; Dynaset &amp; Printable Report.</figcaption>' +
+'</figure>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Query Type</th><th>Purpose &amp; Criteria Examples</th></tr>' +
+'<tr><td><b>Select Query</b></td><td>Most common query: retrieves matching fields/records into a live virtual table (<b>Dynaset</b>). Criteria examples: <code>&gt;= 75</code>, <code>Between 50 And 80</code>, <code>Like "A*"</code>, <code>Is Null</code>.</td></tr>' +
+'<tr><td><b>Parameter Query</b></td><td>Prompts the user with a popup dialog box at runtime using square brackets in Criteria: <code>[Enter Department Name:]</code>.</td></tr>' +
+'<tr><td><b>Crosstab Query</b></td><td>Summarizes data in a 2-D matrix (like an Excel PivotTable) with Row Headings, Column Headings, and aggregate values (<code>Sum</code>, <code>Count</code>, <code>Avg</code>).</td></tr>' +
+'<tr><td><b>Action Queries</b></td><td>Modifies data in bulk: <b>Make-Table</b>, <b>Append</b> (adds records), <b>Update</b> (modifies matching records), and <b>Delete</b> (removes matching records).</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Designing Reports (Formatted Print &amp; PDF Output)</h2>' +
+'<p>While Forms are designed for on-screen data entry, <b>Reports</b> (<code>Create &rarr; Report</code> / <code>Report Wizard</code> / <code>Report Design</code>) format table or query results into clean, grouped, print-ready summaries with automatic subtotals, grand totals, page numbers, and company logos. A Report consists of five horizontal sections:</p>' +
+'<ol>' +
+'<li><b>Report Header:</b> Prints once at the very top of Page 1 (Report Title, College/Company Logo, Date).</li>' +
+'<li><b>Page Header:</b> Repeats at the top of every printed page (Column Headings).</li>' +
+'<li><b>Group Header / Footer (Optional):</b> Groups records by a category (e.g., <i>Department</i>) and prints group subtotals (<code>=Sum([Marks])</code>, <code>=Count(*)</code>).</li>' +
+'<li><b>Detail Section:</b> The main body band that prints once for every record returned by the underlying table/query.</li>' +
+'<li><b>Page Footer &amp; Report Footer:</b> Page Footer repeats at the bottom of every page (<code>="Page " &amp; [Page] &amp; " of " &amp; [Pages]</code>); Report Footer prints once at the end of the last page (Grand Totals).</li>' +
+'</ol>' +
+
+'<h2>3. Live Interactive MS-Access Query &amp; Sort Simulator</h2>' +
+c('SELECT RegNo, Name, Dept, Marks FROM Students\n' +
+  'WHERE Dept = [Selected Dept] AND Marks >= [Min Marks]\n' +
+  'ORDER BY Marks DESC;',
+  '<div style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:12px;color:#111">' +
+  '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+  'Criteria Dept: <select id="q_dept" onchange="runAccQ()" style="padding:4px"><option value="ALL">ALL Departments</option><option value="CS" selected>CS</option><option value="IT">IT</option><option value="ECE">ECE</option></select> ' +
+  'Criteria Marks &ge; <input id="q_min" type="number" value="70" min="0" max="100" oninput="runAccQ()" style="width:65px;padding:4px"> ' +
+  'Sort Order: <select id="q_sort" onchange="runAccQ()" style="padding:4px"><option value="desc" selected>Marks Descending (9&rarr;0)</option><option value="asc">Marks Ascending (0&rarr;9)</option><option value="name">Name Ascending (A&rarr;Z)</option></select>' +
+  '</div>' +
+  '<div id="acc_tbl"></div>' +
+  '</div>' +
+  '<script>var dbRows=[{id:101,n:"Ananya R.",d:"CS",m:92},{id:102,n:"Vikram K.",d:"CS",m:81},{id:103,n:"Meera S.",d:"IT",m:89},{id:104,n:"Arjun P.",d:"ECE",m:76},{id:105,n:"Divya M.",d:"CS",m:64},{id:106,n:"Karthik V.",d:"IT",m:95}];' +
+  'function runAccQ(){var dept=document.getElementById("q_dept").value;var min=Number(document.getElementById("q_min").value);var srt=document.getElementById("q_sort").value;' +
+  'var res=dbRows.filter(r=>(dept==="ALL"||r.d===dept)&&r.m>=min);' +
+  'res.sort((a,b)=>srt==="desc"?b.m-a.m:srt==="asc"?a.m-b.m:a.n.localeCompare(b.n));' +
+  'var h="<table style=margin:0><tr><th>RegNo (PK)</th><th>Name</th><th>Dept</th><th>Marks</th></tr>";' +
+  'res.forEach(r=>{h+="<tr><td>"+r.id+"</td><td>"+r.n+"</td><td>"+r.d+"</td><td><b>"+r.m+"</b></td></tr>";});' +
+  'h+="</table><div style=margin-top:6px;font-size:.85rem;color:#1f6b33><b>Query Dynaset Returned: "+res.length+" matching record(s)</b></div>";' +
+  'document.getElementById("acc_tbl").innerHTML=h;}runAccQ();<\/script>',
+  'Interactive MS-Access Select Query, Criteria Filter & Sort Simulator') +
+
+pc(
+  ['<b>Dynamic live queries (Dynasets):</b> Queries never duplicate data—updating a price or mark in the source table immediately updates every linked query and report.',
+   '<b>Professional grouped reporting:</b> Report Wizard and Design View generate multi-level grouped summaries with automatic subtotals and PDF export.'],
+  ['<b>Destructive Action Queries:</b> Running an <i>Update</i> or <i>Delete</i> query without a backup cannot be undone with <code>Ctrl + Z</code>.',
+   '<b>Steeper learning curve than Excel:</b> Designing normalized multi-table relationships and QBE criteria requires relational database planning before data entry.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV (MS-Access Database)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Query Simulator, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Office Automation Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

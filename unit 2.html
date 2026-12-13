@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Automation Tutorial: Unit II (Document Formatting & Printing) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Office Automation &mdash; Unit II (Document Formatting)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Interactive Document Formatting & Mail Merge Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Live Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: PARAGRAPH ALIGNMENT, INDENTATION & SPACING */
+add('Unit II','1. Paragraph Formatting: Alignment, Indentation & Line Spacing',
+'<h2>1. Paragraph Alignment (Horizontal Positioning)</h2>' +
+'<p>In word processing, a <b>Paragraph</b> is any block of text ending with a hard return (<code>Enter</code> key / <code>&para;</code> mark). <b>Paragraph Alignment</b> controls how text lines align horizontally between the left and right page margins (<code>Home &rarr; Paragraph</code>).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="170" height="188" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="101" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Left Align (Ctrl+L)</text>' +
+'<line x1="34" y1="68" x2="155" y2="68" stroke="#1f6b33" stroke-width="3.5"/>' +
+'<line x1="34" y1="84" x2="132" y2="84" stroke="#1f6b33" stroke-width="3.5"/>' +
+'<line x1="34" y1="100" x2="162" y2="100" stroke="#1f6b33" stroke-width="3.5"/>' +
+'<line x1="34" y1="116" x2="115" y2="116" stroke="#1f6b33" stroke-width="3.5"/>' +
+'<text x="101" y="152" text-anchor="middle" font-size="10" fill="#222">Flush left, ragged right</text>' +
+'<text x="101" y="170" text-anchor="middle" font-size="9.5" fill="#1f6b33">Default for body text</text>' +
+'<rect x="198" y="18" width="170" height="188" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="283" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">2. Center (Ctrl+E)</text>' +
+'<line x1="230" y1="68" x2="336" y2="68" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="245" y1="84" x2="321" y2="84" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="224" y1="100" x2="342" y2="100" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="255" y1="116" x2="311" y2="116" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<text x="283" y="152" text-anchor="middle" font-size="10" fill="#222">Centered symmetrically</text>' +
+'<text x="283" y="170" text-anchor="middle" font-size="9.5" fill="#555">Titles, cover pages, headings</text>' +
+'<rect x="380" y="18" width="170" height="188" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="465" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. Right Align (Ctrl+R)</text>' +
+'<line x1="410" y1="68" x2="532" y2="68" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="432" y1="84" x2="532" y2="84" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="402" y1="100" x2="532" y2="100" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<line x1="448" y1="116" x2="532" y2="116" stroke="#2f8d46" stroke-width="3.5"/>' +
+'<text x="465" y="152" text-anchor="middle" font-size="10" fill="#222">Flush right, ragged left</text>' +
+'<text x="465" y="170" text-anchor="middle" font-size="9.5" fill="#555">Dates, signatures, numbers</text>' +
+'<rect x="562" y="18" width="172" height="188" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="648" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">4. Justify (Ctrl+J)</text>' +
+'<line x1="580" y1="68" x2="716" y2="68" stroke="#d9822b" stroke-width="3.5"/>' +
+'<line x1="580" y1="84" x2="716" y2="84" stroke="#d9822b" stroke-width="3.5"/>' +
+'<line x1="580" y1="100" x2="716" y2="100" stroke="#d9822b" stroke-width="3.5"/>' +
+'<line x1="580" y1="116" x2="655" y2="116" stroke="#d9822b" stroke-width="3.5"/>' +
+'<text x="648" y="152" text-anchor="middle" font-size="10" fill="#222">Flush BOTH left &amp; right</text>' +
+'<text x="648" y="170" text-anchor="middle" font-size="9.5" fill="#b36b00">Books, newspapers, reports</text>' +
+'</svg>' +
+'<figcaption>Figure 2.1: The Four Paragraph Alignments in Word Processing with Keyboard Shortcuts.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Paragraph Indentation &amp; Line/Paragraph Spacing</h2>' +
+'<p><b>Indentation</b> controls the inward distance of a paragraph from the left or right page margins (adjusted via the Horizontal Ruler markers or <code>Layout &rarr; Indent</code>):</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Indentation Type</th><th>Visual Behavior &amp; Shortcut</th><th>Common Document Use</th></tr>' +
+'<tr><td><b>Left Indent</b></td><td>Shifts the <b>entire paragraph</b> inward from the left margin (Shortcut: <code>Ctrl + M</code> increase, <code>Ctrl + Shift + M</code> decrease).</td><td>Block quotations, nested subsections, executive callouts.</td></tr>' +
+'<tr><td><b>Right Indent</b></td><td>Shifts the entire paragraph inward from the right margin.</td><td>Pull quotes, dual-indented citations.</td></tr>' +
+'<tr><td><b>First-Line Indent</b></td><td>Indents <b>only the first line</b> (typically 0.5 inch) while remaining lines stay flush with the left margin.</td><td>Novels, essays, formal letters, academic paragraphs.</td></tr>' +
+'<tr><td><b>Hanging Indent</b></td><td>Keeps the <b>first line flush left</b> while indenting all subsequent lines inward (Shortcut: <code>Ctrl + T</code>).</td><td>Bibliographies, APA/MLA works-cited lists, glossaries.</td></tr>' +
+'</table></div>' +
+'<ul>' +
+'<li><b>Line Spacing:</b> Vertical distance between lines inside a paragraph—Single (<code>1.0</code> via <code>Ctrl + 1</code>), 1.5 lines (<code>Ctrl + 5</code>), or Double (<code>2.0</code> via <code>Ctrl + 2</code>).</li>' +
+'<li><b>Paragraph Spacing (Before / After):</b> Extra vertical gap (measured in points, e.g., <code>8 pt After</code>) added above or below paragraphs instead of pressing <code>Enter</code> twice.</li>' +
+'</ul>' +
+
+'<h2>3. Live Interactive Paragraph Alignment &amp; Indentation Tester</h2>' +
+c('Test Left, Center, Right, Justify, First-Line Indent, and Hanging Indent on the sample paragraph below:',
+  '<div style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:12px">' +
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.textAlign=\'left\';" style="padding:4px 10px;cursor:pointer">Left (Ctrl+L)</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.textAlign=\'center\';" style="padding:4px 10px;cursor:pointer">Center (Ctrl+E)</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.textAlign=\'right\';" style="padding:4px 10px;cursor:pointer">Right (Ctrl+R)</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.textAlign=\'justify\';" style="padding:4px 10px;cursor:pointer">Justify (Ctrl+J)</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.paddingLeft=\'0px\';p.style.textIndent=\'36px\';" style="padding:4px 10px;background:#e8f5ec;border:1px solid #2f8d46;cursor:pointer">First-Line Indent</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.paddingLeft=\'36px\';p.style.textIndent=\'-36px\';" style="padding:4px 10px;background:#fff8e6;border:1px solid #d9822b;cursor:pointer">Hanging Indent</button>' +
+  '<button type="button" onclick="var p=document.getElementById(\'al_p\');p.style.textAlign=\'left\';p.style.paddingLeft=\'0px\';p.style.textIndent=\'0px\';" style="padding:4px 10px;cursor:pointer">Reset</button>' +
+  '</div>' +
+  '<p id="al_p" style="margin:0;padding:10px;border:1px dashed #2f8d46;color:#111;line-height:1.6">Word processing software gives authors precise control over paragraph alignment, first-line indentation, hanging citations, and vertical line spacing so multi-page reports look clean and readable across every printed sheet.</p>' +
+  '</div>',
+  'Interactive Paragraph Alignment & Indentation Simulator') +
+
+pc(
+  ['<b>Clean visual readability:</b> Justified text creates crisp newspaper-style margins, while First-Line and Hanging Indents clearly separate paragraphs and reference entries.',
+   '<b>Ruler precision:</b> Dragging indent markers on the ruler adjusts layout without inserting messy manual spaces or tabs.'],
+  ['<b>"Rivers of white space" in narrow Justified columns:</b> Stretching word spacing in narrow columns or lines with long URLs creates awkward white gaps.',
+   '<b>Ragged-edge eye fatigue:</b> Center-aligned or right-aligned body paragraphs are difficult to read beyond 2–3 lines.']
+)
+);
+
+/* TOPIC 2: HEADERS, FOOTERS & PAGE NUMBERING */
+add('Unit II','2. Headers, Footers & Page Numbering',
+'<h2>1. What Are Headers and Footers?</h2>' +
+'<p><b>Headers</b> and <b>Footers</b> are dedicated margin zones located at the very top (<b>Header</b>, inside the top margin) and very bottom (<b>Footer</b>, inside the bottom margin) of every printed page (<code>Insert &rarr; Header &amp; Footer</code>). Content placed in a header or footer automatically repeats across pages without retyping.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 230" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="195" y="14" width="360" height="202" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<rect x="210" y="24" width="330" height="32" rx="4" fill="#e8f5ec" stroke="#2f8d46" stroke-dasharray="4,2"/>' +
+'<text x="375" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">HEADER ZONE (Top Margin): Document Title / Chapter / Logo</text>' +
+'<rect x="210" y="64" width="330" height="102" rx="4" fill="#f7f9f8" stroke="#ddd"/>' +
+'<text x="375" y="96" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#222">MAIN DOCUMENT BODY AREA</text>' +
+'<text x="375" y="116" text-anchor="middle" font-size="10" fill="#555">Dimmed while editing Header/Footer;</text>' +
+'<text x="375" y="133" text-anchor="middle" font-size="10" fill="#555">Double-click top/bottom margin to enter/exit</text>' +
+'<rect x="210" y="174" width="330" height="32" rx="4" fill="#fff8e6" stroke="#d9822b" stroke-dasharray="4,2"/>' +
+'<text x="375" y="194" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">FOOTER ZONE (Bottom Margin): Page 1 of 12 | Date | Author</text>' +
+'<text x="95" y="95" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Special Options:</text>' +
+'<text x="95" y="115" text-anchor="middle" font-size="9.5" fill="#333">&bull; Different First Page</text>' +
+'<text x="95" y="133" text-anchor="middle" font-size="9.5" fill="#333">&bull; Different Odd &amp; Even</text>' +
+'<text x="95" y="151" text-anchor="middle" font-size="9.5" fill="#333">&bull; Section Breaks</text>' +
+'<text x="655" y="95" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">Page Numbering:</text>' +
+'<text x="655" y="115" text-anchor="middle" font-size="9.5" fill="#333">&bull; Arabic (1, 2, 3)</text>' +
+'<text x="655" y="133" text-anchor="middle" font-size="9.5" fill="#333">&bull; Roman (i, ii, iii)</text>' +
+'<text x="655" y="151" text-anchor="middle" font-size="9.5" fill="#333">&bull; Start At custom #</text>' +
+'</svg>' +
+'<figcaption>Figure 2.2: Page anatomy showing Top Margin Header Zone, Main Body Zone, Bottom Margin Footer Zone, and Page Numbering controls.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Page Numbering &amp; Multi-Section Control</h2>' +
+'<ul>' +
+'<li><b>Inserting Page Numbers (<code>Insert &rarr; Page Number</code>):</b> Places dynamic fields (<code>{ PAGE }</code> and <code>{ NUMPAGES }</code>, e.g., <i>"Page 3 of 15"</i>) in Top of Page, Bottom of Page, or Page Margins.</li>' +
+'<li><b>Different First Page:</b> Suppresses the header and page number on Page 1 (essential for formal cover pages, title sheets, and business letters).</li>' +
+'<li><b>Different Odd &amp; Even Pages:</b> Mirrors headers/page numbers on left and right facing pages for two-sided book printing.</li>' +
+'<li><b>Section Breaks + Restarting Numbering:</b> Using <code>Layout &rarr; Breaks &rarr; Next Page</code> lets you number the Preface/Table of Contents in lowercase Roman numerals (<code>i, ii, iii</code>), unlink <i>Link to Previous</i>, and restart Chapter 1 at Arabic numeral <code>1</code>.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Automatic consistency on long documents:</b> Page numbers, dates, and running titles update dynamically whenever pages are added or deleted.',
+   '<b>Professional book/thesis layout:</b> Section breaks and Different First Page handle cover pages and Roman-numeral prefaces effortlessly.'],
+  ['<b>Section-linking traps:</b> Forgetting to uncheck <i>Link to Previous</i> causes header changes in Chapter 2 to accidentally overwrite Chapter 1\'s header.',
+   '<b>Margin crowding:</b> Overly tall headers/footers shrink the usable body area on every page.']
+)
+);
+
+/* TOPIC 3: PRINTING (PREVIEW, OPTIONS) & MAIL MERGE */
+add('Unit II','3. Printing (Print Preview & Options) & Mail Merge',
+'<h2>1. Print Preview &amp; Printing Options (<code>Ctrl + P</code>)</h2>' +
+'<p>Before sending a document to a physical printer, <b>Print Preview</b> (<code>File &rarr; Print</code> or <b><code>Ctrl + P</code></b>) displays a WYSIWYG (What You See Is What You Get) rendering of exact page breaks, margins, headers/footers, and orientation.</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Print Setting</th><th>Available Options &amp; Purpose</th></tr>' +
+'<tr><td><b>Copies &amp; Printer</b></td><td>Select target physical printer or virtual PDF printer (<i>Microsoft Print to PDF</i>) and set number of copies.</td></tr>' +
+'<tr><td><b>Pages / Print Range</b></td><td><i>Print All Pages</i>, <i>Print Selection</i> (highlighted text only), <i>Print Current Page</i>, or <i>Custom Range</i> (e.g., <code>1-5, 8, 11-14</code>).</td></tr>' +
+'<tr><td><b>Collated vs. Uncollated</b></td><td><b>Collated (<code>1,2,3 &ndash; 1,2,3</code>):</b> Prints each multi-page copy in complete sequential sets.<br><b>Uncollated (<code>1,1 &ndash; 2,2 &ndash; 3,3</code>):</b> Prints all copies of Page 1 first, then Page 2.</td></tr>' +
+'<tr><td><b>Orientation &amp; Paper Size</b></td><td><b>Portrait</b> (vertical, taller than wide) vs. <b>Landscape</b> (horizontal, wider than tall); Paper size: <b>A4</b> (210 &times; 297 mm, standard in India/UK) or <b>Letter</b> (8.5 &times; 11 in).</td></tr>' +
+'<tr><td><b>Margins &amp; Scaling</b></td><td>Normal (1 in), Narrow (0.5 in), Moderate, or Custom margins; Pages Per Sheet (1, 2, 4, 6 pages per sheet).</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Mail Merge — Bulk Personalized Documents</h2>' +
+'<p><b>Mail Merge</b> (<code>Mailings &rarr; Start Mail Merge</code>) is a powerful automation feature that merges a single standardized template document with a structured recipient list to generate dozens or thousands of personalized letters, exam hall tickets, fee receipts, certificates, or address labels automatically.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="22" width="215" height="170" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="127" y="46" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Main Document</text>' +
+'<text x="127" y="70" text-anchor="middle" font-size="10.5" fill="#222">Standard Letter / Certificate</text>' +
+'<text x="127" y="96" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#1f6b33">Dear &laquo;Name&raquo;,</text>' +
+'<text x="127" y="116" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#1f6b33">Reg No: &laquo;RollNo&raquo;</text>' +
+'<text x="127" y="136" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" fill="#1f6b33">Center: &laquo;City&raquo;</text>' +
+'<text x="127" y="172" text-anchor="middle" font-size="9.5" fill="#555">Fixed text + Merge Fields</text>' +
+'<text x="255" y="112" text-anchor="middle" font-size="22" font-weight="bold" fill="#2f8d46">+</text>' +
+'<rect x="275" y="22" width="205" height="170" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="377" y="46" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">2. Data Source</text>' +
+'<text x="377" y="70" text-anchor="middle" font-size="10.5" fill="#222">Excel / Access / CSV Table</text>' +
+'<text x="377" y="96" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">Name   | RollNo | City</text>' +
+'<text x="377" y="116" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#333">Ananya | 101    | Chennai</text>' +
+'<text x="377" y="136" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#333">Vikram | 102    | Madurai</text>' +
+'<text x="377" y="172" text-anchor="middle" font-size="9.5" fill="#555">Rows = Records, Cols = Fields</text>' +
+'<line x1="480" y1="107" x2="515" y2="107" stroke="#d9822b" stroke-width="2.5"/>' +
+'<polygon points="515,102 525,107 515,112" fill="#d9822b"/>' +
+'<rect x="525" y="22" width="205" height="170" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="627" y="46" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">3. Merged Output</text>' +
+'<text x="627" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Personalized Copies</text>' +
+'<text x="627" y="100" text-anchor="middle" font-size="10" fill="#333">&bull; Copy 1: Dear Ananya...</text>' +
+'<text x="627" y="120" text-anchor="middle" font-size="10" fill="#333">&bull; Copy 2: Dear Vikram...</text>' +
+'<text x="627" y="148" text-anchor="middle" font-size="10" fill="#b36b00">Edit Individual / Print / Email</text>' +
+'</svg>' +
+'<figcaption>Figure 2.3: Three-component Mail Merge architecture combining Main Document + Data Source into Personalized Merged Documents.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Six Steps of the Mail Merge Wizard</h2>' +
+'<ol>' +
+'<li><b>Select Document Type:</b> Letters, E-mail Messages, Envelopes, Labels, or Directory.</li>' +
+'<li><b>Select Starting Document:</b> Use the current document, start from a template, or open an existing letter.</li>' +
+'<li><b>Select Recipients (Data Source):</b> Type a new list, use Outlook contacts, or browse an existing <b>Excel spreadsheet (<code>.xlsx</code>) / MS-Access table</b>.</li>' +
+'<li><b>Write Your Letter &amp; Insert Merge Fields:</b> Insert placeholders like <code>&laquo;AddressBlock&raquo;</code>, <code>&laquo;GreetingLine&raquo;</code>, and custom columns (<code>&laquo;RollNo&raquo;</code>, <code>&laquo;Marks&raquo;</code>).</li>' +
+'<li><b>Preview Your Letters:</b> Step forward/backward through records to verify spacing and punctuation.</li>' +
+'<li><b>Complete the Merge:</b> Choose <i>Edit Individual Documents</i> (outputs one combined multi-page Word file), <i>Print Documents</i>, or <i>Send E-mail Messages</i>.</li>' +
+'</ol>' +
+
+'<h2>4. Live Interactive Mail Merge Simulator</h2>' +
+c('Template: "Dear <<Name>> (Reg No: <<RegNo>>), your exam center is <<City>>."',
+  '<div style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:12px;color:#111">' +
+  'Select Student Record: <select id="mm_rec" onchange="var d=[{n:\'Ananya R.\',r:\'CS201\',c:\'Chennai\'},{n:\'Vikram K.\',r:\'CS202\',c:\'Madurai\'},{n:\'Priya S.\',r:\'CS203\',c:\'Coimbatore\'}][this.value];document.getElementById(\'mm_out\').innerHTML=\'<b>HALL TICKET NOTICE</b><br>Dear <b>\'+d.n+\'</b> (Reg No: <b>\'+d.r+\'</b>),<br>Your University Examination Center has been allotted at <b>\'+d.c+\'</b>.\';" style="padding:4px 8px;border-radius:4px">' +
+  '<option value="0">Record 1: Ananya R. (CS201, Chennai)</option>' +
+  '<option value="1">Record 2: Vikram K. (CS202, Madurai)</option>' +
+  '<option value="2">Record 3: Priya S. (CS203, Coimbatore)</option>' +
+  '</select>' +
+  '<div id="mm_out" style="margin-top:10px;padding:10px;background:#e8f5ec;border-left:4px solid #2f8d46;border-radius:4px"><b>HALL TICKET NOTICE</b><br>Dear <b>Ananya R.</b> (Reg No: <b>CS201</b>),<br>Your University Examination Center has been allotted at <b>Chennai</b>.</div>' +
+  '</div>',
+  'Interactive Mail Merge Record Previewer') +
+
+pc(
+  ['<b>Massive time &amp; paper savings:</b> Print Preview prevents wasted paper from misaligned margins, while Mail Merge generates 1,000 personalized certificates in under a minute.',
+   '<b>Zero manual copy-paste errors:</b> Pulls names, roll numbers, and marks directly from verified Excel/Access tables.'],
+  ['<b>Broken Data Source links:</b> Moving or renaming the linked Excel/Access file breaks the Mail Merge connection until re-linked.',
+   '<b>Blank-field formatting gaps:</b> Missing middle names or empty address lines in the data source can leave extra spaces unless conditional <code>IF...THEN...ELSE</code> merge rules are configured.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II (Document Formatting)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Interactive Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Office Automation Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Automation Tutorial: Unit V (PowerPoint) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Office Automation &mdash; Unit V (PowerPoint)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Interactive PowerPoint Slide Show & Transition Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Live Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: INTRODUCTION TO POWERPOINT, FEATURES, SLIDE TYPECASTING & VIEWS */
+add('Unit V','1. Introduction to PowerPoint: Features, Slide Typecasting & Viewing Slides',
+'<h2>1. What is Microsoft PowerPoint &amp; Core Features?</h2>' +
+'<p><b>Microsoft PowerPoint</b> is a multimedia presentation graphics application used to design, organize, and project visual slide decks for lectures, business pitches, seminars, and automated kiosks. A PowerPoint file is saved as <b><code>.pptx</code></b> (or self-launching <b><code>.ppsx</code></b> PowerPoint Show) and consists of a sequence of individual screens called <b>Slides</b>.</p>' +
+'<ul>' +
+'<li><b>Key Features:</b> Built-in Design Themes &amp; Color Variants, <b>Slide Master</b> (global template controlling fonts, logos, and footers across all slides), SmartArt diagrams, Charts/Tables, Multimedia embedding (audio, video, screen recordings), Slide Transitions, Object Animations, Presenter View, and PDF/Video export.</li>' +
+'<li><b>Essential Shortcuts:</b> New Presentation (<code>Ctrl + N</code>), Insert New Slide (<b><code>Ctrl + M</code></b>), Duplicate Slide (<code>Ctrl + D</code>), Start Show from Slide 1 (<b><code>F5</code></b>), Start Show from Current Slide (<b><code>Shift + F5</code></b>), End Show (<code>Esc</code>).</li>' +
+'</ul>' +
+
+'<h2>2. Understanding Slide Typecasting (Slide Layouts)</h2>' +
+'<p><b>Slide Typecasting (Slide Layouts)</b> defines the structural arrangement of dashed-border content containers called <b>Placeholders</b> on a slide (<code>Home &rarr; Layout</code>). Choosing the right layout ensures consistent alignment and typography across the presentation:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="166" height="165" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="101" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Title Slide</text>' +
+'<rect x="34" y="68" width="134" height="32" rx="3" fill="#fff" stroke="#2f8d46" stroke-dasharray="3,2"/><text x="101" y="88" text-anchor="middle" font-size="10" fill="#111">Main Title</text>' +
+'<rect x="46" y="108" width="110" height="22" rx="3" fill="#fff" stroke="#2f8d46" stroke-dasharray="3,2"/><text x="101" y="123" text-anchor="middle" font-size="9.5" fill="#444">Subtitle / Speaker</text>' +
+'<text x="101" y="168" text-anchor="middle" font-size="9.5" fill="#1f6b33">Opening Cover Slide</text>' +
+'<rect x="200" y="20" width="166" height="165" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="283" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">2. Title &amp; Content</text>' +
+'<rect x="216" y="56" width="134" height="22" rx="3" fill="#e8f5ec" stroke="#2f8d46"/><text x="283" y="71" text-anchor="middle" font-size="9.5" fill="#111">Slide Heading</text>' +
+'<rect x="216" y="84" width="134" height="62" rx="3" fill="#f7f9f8" stroke="#2f8d46" stroke-dasharray="3,2"/><text x="283" y="112" text-anchor="middle" font-size="9.5" fill="#333">Bullets / Chart /</text><text x="283" y="126" text-anchor="middle" font-size="9.5" fill="#333">Table / SmartArt</text>' +
+'<text x="283" y="168" text-anchor="middle" font-size="9.5" fill="#555">Most Common Layout</text>' +
+'<rect x="382" y="20" width="166" height="165" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="465" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. Two Content</text>' +
+'<rect x="398" y="56" width="134" height="22" rx="3" fill="#e8f5ec" stroke="#2f8d46"/><text x="465" y="71" text-anchor="middle" font-size="9.5" fill="#111">Comparison Title</text>' +
+'<rect x="398" y="84" width="63" height="62" rx="3" fill="#f7f9f8" stroke="#2f8d46" stroke-dasharray="3,2"/><text x="429" y="118" text-anchor="middle" font-size="9" fill="#333">Left Box</text>' +
+'<rect x="469" y="84" width="63" height="62" rx="3" fill="#f7f9f8" stroke="#2f8d46" stroke-dasharray="3,2"/><text x="500" y="118" text-anchor="middle" font-size="9" fill="#333">Right Box</text>' +
+'<text x="465" y="168" text-anchor="middle" font-size="9.5" fill="#555">Text + Picture / Pros &amp; Cons</text>' +
+'<rect x="564" y="20" width="168" height="165" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="648" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">4. Section / Blank</text>' +
+'<rect x="580" y="64" width="136" height="76" rx="3" fill="#fff" stroke="#d9822b" stroke-dasharray="3,2"/><text x="648" y="98" text-anchor="middle" font-size="9.5" fill="#333">Section Divider or</text><text x="648" y="114" text-anchor="middle" font-size="9.5" fill="#333">Blank Canvas (Custom)</text>' +
+'<text x="648" y="168" text-anchor="middle" font-size="9.5" fill="#b36b00">Chapter Breaks / Posters</text>' +
+'</svg>' +
+'<figcaption>Figure 5.1: Standard PowerPoint Slide Typecasting (Layouts) showing Placeholders for Title, Content, Two Content, and Blank slides.</figcaption>' +
+'</figure>' +
+
+'<h2>3. Viewing Slides &amp; Creating Slide Shows (<code>View</code> &amp; <code>Slide Show</code> Tabs)</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Presentation View</th><th>Workspace Layout &amp; Primary Purpose</th></tr>' +
+'<tr><td><b>Normal View</b></td><td>Default editing workspace divided into three panes: <b>Slide Thumbnails Pane</b> (left), <b>Active Slide Canvas</b> (center), and <b>Speaker Notes Pane</b> (bottom).</td></tr>' +
+'<tr><td><b>Outline View</b></td><td>Displays only the text hierarchy (slide titles and bullet points) in a collapsible outline—ideal for rapid script drafting and spell-checking.</td></tr>' +
+'<tr><td><b>Slide Sorter View</b></td><td>Displays all slides as a grid of miniature thumbnails—best for dragging to reorder slides, deleting duplicates, and checking transition/timing badges across the whole deck.</td></tr>' +
+'<tr><td><b>Notes Page &amp; Reading View</b></td><td><b>Notes Page</b> shows each slide paired with printable speaker notes below; <b>Reading View</b> previews animations full-window without locking the taskbar.</td></tr>' +
+'<tr><td><b>Slide Show View (<code>F5</code>)</b></td><td>Full-screen audience projection mode. <b>Presenter View (<code>Alt + F5</code>)</b> shows current slide, next slide preview, timer, and speaker notes on the presenter\'s laptop while projecting only the clean slide to the audience.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Rapid structured visual design:</b> Slide layouts and Slide Master themes enforce uniform typography and branding across 50+ slides automatically.',
+   '<b>Multi-view workflow:</b> Slide Sorter rearranges flow effortlessly while Presenter View gives speakers private cues and timers.'],
+  ['<b>"Death by PowerPoint" text overload:</b> Pasting full paragraphs into bullet placeholders makes slides unreadable from the back of a room (follow the <b>6&times;6 Rule</b>: max 6 bullets per slide, max 6 words per bullet).']
+)
+);
+
+/* TOPIC 2: APPLYING SPECIAL OBJECTS — INCLUDING OBJECTS & PICTURES */
+add('Unit V','2. Applying Special Objects: Including Objects, Pictures, Shapes & SmartArt',
+'<h2>1. Inserting &amp; Formatting Pictures and Visual Objects (<code>Insert</code> Tab)</h2>' +
+'<p>Rich presentations combine concise text with visual objects that explain concepts faster than bullet points alone:</p>' +
+'<ul>' +
+'<li><b>Pictures &amp; Online Images (<code>Insert &rarr; Pictures</code>):</b> Inserts local photographs (<code>.jpg</code>, <code>.png</code>, <code>.svg</code>) or stock/online images. Once selected, the contextual <b>Picture Format</b> ribbon provides <i>Crop</i>, <i>Remove Background</i>, <i>Corrections (Brightness/Contrast)</i>, <i>Artistic Effects</i>, <i>Picture Styles (Frames/Shadows)</i>, and <i>Compress Pictures</i> (reduces <code>.pptx</code> file size).</li>' +
+'<li><b>Shapes &amp; Icons (<code>Insert &rarr; Shapes / Icons</code>):</b> Draws vector rectangles, arrows, callouts, flowcharts, and scalable SVG icons. Holding <code>Shift</code> while dragging constrains proportions (perfect circles/squares).</li>' +
+'<li><b>SmartArt Graphics (<code>Insert &rarr; SmartArt</code>):</b> Converts plain bullet lists into structured visual diagrams—<i>List</i>, <i>Process</i>, <i>Cycle</i>, <i>Hierarchy (Org Chart)</i>, <i>Relationship</i>, and <i>Pyramid</i>.</li>' +
+'<li><b>Tables &amp; Charts (<code>Insert &rarr; Table / Chart</code>):</b> Embeds native tables or links live Excel column, line, and pie charts.</li>' +
+'<li><b>Special Embedded/Linked Objects (<code>Insert &rarr; Object</code>):</b> Embeds external files (Word documents, Excel spreadsheets, PDFs, or Equation Editor math formulas) using <b>OLE (Object Linking and Embedding)</b>—<i>Embedding</i> stores a copy inside the <code>.pptx</code>, whereas <i>Linking</i> updates dynamically from the external source file.</li>' +
+'</ul>' +
+
+'<h2>2. Object Layering, Grouping &amp; Alignment (<code>Arrange</code>)</h2>' +
+'<ul>' +
+'<li><b>Z-Order Layering:</b> Overlapping objects stack in layers controlled via <i>Bring Forward / Bring to Front</i> and <i>Send Backward / Send to Back</i> (managed cleanly in the <b>Selection Pane</b>).</li>' +
+'<li><b>Grouping (<code>Ctrl + G</code>) &amp; Ungrouping (<code>Ctrl + Shift + G</code>):</b> Combines multiple shapes, icons, and text boxes into a single movable/resizable unit.</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Higher audience retention:</b> Dual-coding text with SmartArt, diagrams, and crisp pictures boosts comprehension dramatically.',
+   '<b>Non-destructive image editing:</b> Cropping and background removal work directly inside PowerPoint without external photo editors.'],
+  ['<b>Large file-size bloat:</b> Inserting unoptimized high-resolution photos and embedded OLE files can swell a <code>.pptx</code> beyond 100 MB unless <i>Compress Pictures</i> is used.',
+   '<b>Broken external links:</b> Linked OLE objects fail to update if the source Excel/Word file is moved to another folder.']
+)
+);
+
+/* TOPIC 3: SLIDE TRANSITIONS, ANIMATION EFFECTS, AUDIO INCLUSION & TIMERS */
+add('Unit V','3. Slide Transitions, Animation Effects, Audio Inclusion & Timers',
+'<h2>1. Slide Transitions vs. Object Animation Effects</h2>' +
+'<p>Students frequently confuse <b>Transitions</b> with <b>Animations</b>—they operate at two completely different levels:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="340" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="190" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Slide Transitions (Slide-to-Slide)</text>' +
+'<rect x="52" y="68" width="90" height="56" rx="4" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/><text x="97" y="100" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Slide 1</text>' +
+'<line x1="145" y1="96" x2="225" y2="96" stroke="#c0392b" stroke-width="3"/>' +
+'<polygon points="225,90 237,96 225,102" fill="#c0392b"/>' +
+'<text x="191" y="86" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Fade / Wipe / Morph</text>' +
+'<rect x="238" y="68" width="90" height="56" rx="4" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/><text x="283" y="100" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Slide 2</text>' +
+'<text x="190" y="152" text-anchor="middle" font-size="10" fill="#222">Controls how ONE ENTIRE SLIDE replaces</text>' +
+'<text x="190" y="168" text-anchor="middle" font-size="10" fill="#222">the previous slide (Max 1 transition per slide)</text>' +
+'<rect x="390" y="20" width="340" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="560" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">2. Animation Effects (Within a Slide)</text>' +
+'<text x="560" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">&bull; Entrance (Green): Fly In, Fade, Zoom</text>' +
+'<text x="560" y="92" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b36b00">&bull; Emphasis (Yellow): Pulse, Spin, Grow</text>' +
+'<text x="560" y="112" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c0392b">&bull; Exit (Red): Disappear, Fly Out, Fade Out</text>' +
+'<text x="560" y="132" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a5fb4">&bull; Motion Paths: Lines, Arcs, Custom Path</text>' +
+'<text x="560" y="166" text-anchor="middle" font-size="10" fill="#333">Animates individual text/shapes on a single slide</text>' +
+'</svg>' +
+'<figcaption>Figure 5.2: Slide Transitions (between whole slides) vs. Four Categories of Object Animation Effects (Entrance, Emphasis, Exit, Motion Paths).</figcaption>' +
+'</figure>' +
+
+'<p><b>Animation Triggers &amp; Sequence (<code>Animations &rarr; Animation Pane</code>):</b> Each animation starts <i>On Click</i> (manual step-by-step reveal), <i>With Previous</i> (simultaneously), or <i>After Previous</i> (chained automatically after a set <b>Duration</b> and <b>Delay</b>).</p>' +
+
+'<h2>2. Audio Inclusion &amp; Slide Timers (Automated Kiosk Shows)</h2>' +
+'<ul>' +
+'<li><b>Audio Inclusion (<code>Insert &rarr; Audio</code>):</b> Inserts background music/narration from a file (<code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>) or records live voiceover directly via microphone. Under <b>Audio Tools &rarr; Playback</b>, you can configure:</li>' +
+'<ul>' +
+'<li><b>Play in Background:</b> Automatically starts the audio, loops continuously until stopped, hides the speaker icon during the show, and plays seamlessly <b>across all slides</b>.</li>' +
+'<li><b>Trim Audio &amp; Fade Duration:</b> Cuts unwanted silence and adds smooth volume fade-ins/fade-outs.</li>' +
+'</ul>' +
+'<li><b>Slide Timers &amp; Rehearse Timings:</b>' +
+'<ul>' +
+'<li><b>Advance Slide Timer (<code>Transitions &rarr; Timing &rarr; After: 00:05.00</code>):</b> Automatically advances to the next slide after a fixed number of seconds without mouse clicks—essential for lobby kiosks and exhibitions.</li>' +
+'<li><b>Rehearse Timings (<code>Slide Show &rarr; Rehearse Timings</code>):</b> Runs through the presentation with a live stopwatch recording the exact seconds spent on each slide and saves those timings for automated playback (<code>Loop continuously until \'Esc\'</code> via <i>Set Up Slide Show</i>).</li>' +
+'</ul>' +
+'</li>' +
+'</ul>' +
+
+'<h2>3. Live Interactive Slide Transition &amp; Auto-Timer Simulator</h2>' +
+c('Test Slide Transitions (Fade, Slide-Left, Zoom) and Automated Slide Timers (2s auto-advance):',
+  '<div style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:12px;color:#111">' +
+  '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">' +
+  'Transition: <select id="ppt_tr" style="padding:4px"><option value="fade">Fade</option><option value="slide">Slide Push</option><option value="zoom">Zoom</option></select> ' +
+  '<button type="button" onclick="pptNext()" style="background:#2f8d46;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Next Slide (On Click)</button> ' +
+  '<button type="button" id="ppt_auto_btn" onclick="pptToggleTimer()" style="background:#d9822b;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Start Auto-Timer (2.5s)</button>' +
+  '</div>' +
+  '<div id="ppt_stage" style="padding:18px;border-radius:6px;background:#1f6b33;color:#fff;text-align:center;min-height:105px;transition:all .35s ease">' +
+  '<div style="font-size:.8rem;opacity:.85">SLIDE 1 OF 3 &middot; TITLE LAYOUT</div>' +
+  '<div style="font-size:1.25rem;font-weight:bold;margin:6px 0">Welcome to Office Automation</div>' +
+  '<div style="font-size:.9rem">Click "Next Slide" or start the "Auto-Timer" to preview transitions!</div>' +
+  '</div>' +
+  '</div>' +
+  '<script>var pptIdx=0,pptTimer=null,pptSlides=[' +
+  '{bg:"#1f6b33",meta:"SLIDE 1 OF 3 &middot; TITLE LAYOUT",h:"Welcome to Office Automation",b:"Unit V: PowerPoint Slides, Transitions, Animations, Audio & Timers"},' +
+  '{bg:"#2b4c7e",meta:"SLIDE 2 OF 3 &middot; TITLE & CONTENT",h:"Transitions vs. Animations",b:"Transitions animate whole-slide changes; Animations move objects inside a slide."},' +
+  '{bg:"#8c4a08",meta:"SLIDE 3 OF 3 &middot; TIMED KIOSK MODE",h:"Audio & Rehearse Timings",b:"Play in Background + Advance After Timer enables hands-free loop shows!"}' +
+  '];' +
+  'function pptNext(){pptIdx=(pptIdx+1)%pptSlides.length;var tr=document.getElementById("ppt_tr").value;var st=document.getElementById("ppt_stage");' +
+  'st.style.opacity="0";if(tr==="slide")st.style.transform="translateX(24px)";else if(tr==="zoom")st.style.transform="scale(0.92)";' +
+  'setTimeout(()=>{var s=pptSlides[pptIdx];st.style.background=s.bg;st.innerHTML="<div style=font-size:.8rem;opacity:.85>"+s.meta+"</div><div style=font-size:1.25rem;font-weight:bold;margin:6px 0>"+s.h+"</div><div style=font-size:.9rem>"+s.b+"</div>";st.style.opacity="1";st.style.transform="none";},180);}' +
+  'function pptToggleTimer(){var btn=document.getElementById("ppt_auto_btn");if(pptTimer){clearInterval(pptTimer);pptTimer=null;btn.textContent="Start Auto-Timer (2.5s)";}else{pptTimer=setInterval(pptNext,2500);btn.textContent="Stop Auto-Timer";}}<\/script>',
+  'Interactive PowerPoint Transition & Timed Slide Show Simulator') +
+
+pc(
+  ['<b>Progressive bullet disclosure:</b> Entrance animations reveal one point at a time so the audience listens to the speaker instead of reading ahead.',
+   '<b>Hands-free kiosk &amp; video export:</b> Recorded timings and background audio turn any presentation into an unattended booth loop or MP4 video lecture.'],
+  ['<b>Distracting "circus" animations:</b> Mixing spinning, bouncing, and noisy sound effects on every bullet annoys audiences and slows down live Q&amp;A.',
+   '<b>Rigid auto-timers during live talks:</b> Leaving fixed <i>After: 5s</i> timers enabled during a live speech forces slides to advance prematurely if the speaker pauses to answer a question.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit V (PowerPoint)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Interactive Slide Show Simulator, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Office Automation Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

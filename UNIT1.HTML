@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office Automation Tutorial: Unit I (Word Processing) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Office Automation &mdash; Unit I (Word Processing)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Workflow / Interactive Word Processor Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Live Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: WORD PROCESSING BASICS — OPEN, SAVE & CLOSE DOCUMENT */
+add('Unit I','1. Word Processing Basics: Open, Save & Close Word Document',
+'<h2>1. What is Word Processing?</h2>' +
+'<p><b>Word Processing</b> is the creation, editing, formatting, storage, and printing of electronic text documents using specialized application software (such as <b>Microsoft Word</b>, LibreOffice Writer, or Google Docs). Unlike traditional typewriters where mistakes require retyping an entire page, word processors store characters in volatile memory (RAM) until saved permanently onto secondary storage (SSD/Hard Disk).</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 225" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="160" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="98" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Create / Open</text>' +
+'<text x="98" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Ctrl + N / Ctrl + O</text>' +
+'<text x="98" y="96" text-anchor="middle" font-size="10" fill="#333">Loads blank template</text>' +
+'<text x="98" y="112" text-anchor="middle" font-size="10" fill="#333">or .docx file from Disk</text>' +
+'<text x="98" y="132" text-anchor="middle" font-size="10" fill="#333">into Active RAM</text>' +
+'<text x="98" y="175" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">File &rarr; Open &rarr; Browse</text>' +
+'<line x1="178" y1="107" x2="205" y2="107" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="205,102 215,107 205,112" fill="#2f8d46"/>' +
+'<rect x="215" y="20" width="160" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="295" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. Edit in RAM</text>' +
+'<text x="295" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Word Workspace</text>' +
+'<text x="295" y="96" text-anchor="middle" font-size="10" fill="#333">Ribbon, Quick Access,</text>' +
+'<text x="295" y="112" text-anchor="middle" font-size="10" fill="#333">Ruler, Cursor &amp; Status</text>' +
+'<text x="295" y="132" text-anchor="middle" font-size="10" fill="#c0392b">Unsaved changes lost</text>' +
+'<text x="295" y="148" text-anchor="middle" font-size="10" fill="#c0392b">if power fails!</text>' +
+'<text x="295" y="175" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#555">AutoRecover Backup</text>' +
+'<line x1="375" y1="107" x2="402" y2="107" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="402,102 412,107 402,112" fill="#2f8d46"/>' +
+'<rect x="412" y="20" width="160" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="492" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. Save / Save As</text>' +
+'<text x="492" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Ctrl + S  |  F12</text>' +
+'<text x="492" y="96" text-anchor="middle" font-size="10" fill="#333">Writes RAM buffer</text>' +
+'<text x="492" y="112" text-anchor="middle" font-size="10" fill="#333">to SSD / OneDrive</text>' +
+'<text x="492" y="132" text-anchor="middle" font-size="10" fill="#b36b00">Save As (F12): New</text>' +
+'<text x="492" y="148" text-anchor="middle" font-size="10" fill="#b36b00">name, folder or PDF</text>' +
+'<text x="492" y="175" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">.docx / .pdf / .rtf</text>' +
+'<line x1="572" y1="107" x2="599" y2="107" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<polygon points="599,102 609,107 599,112" fill="#2f8d46"/>' +
+'<rect x="609" y="20" width="124" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="671" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">4. Close</text>' +
+'<text x="671" y="72" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">Ctrl + W</text>' +
+'<text x="671" y="96" text-anchor="middle" font-size="10" fill="#333">Prompts to save</text>' +
+'<text x="671" y="112" text-anchor="middle" font-size="10" fill="#333">dirty changes,</text>' +
+'<text x="671" y="128" text-anchor="middle" font-size="10" fill="#333">releases file lock</text>' +
+'<text x="671" y="175" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Alt+F4 exits Word</text>' +
+'</svg>' +
+'<figcaption>Figure 1.1: Document Lifecycle in Microsoft Word showing RAM workspace vs. persistent disk storage across Open, Save, and Close operations.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Detailed File Operations: Open, Save, Save As &amp; Close</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Operation</th><th>Menu Path &amp; Shortcut</th><th>How It Works Internally</th></tr>' +
+'<tr><td><b>New Document</b></td><td><code>File &rarr; New &rarr; Blank Document</code><br>Shortcut: <b><code>Ctrl + N</code></b></td><td>Creates an unsaved temporary document (<code>Document1</code>) in RAM based on the default <code>Normal.dotm</code> template.</td></tr>' +
+'<tr><td><b>Open Document</b></td><td><code>File &rarr; Open &rarr; Browse / Recent</code><br>Shortcut: <b><code>Ctrl + O</code></b></td><td>Reads an existing file from disk/cloud into RAM and places a temporary owner lock file (<code>~$filename.docx</code>) to prevent simultaneous conflicting edits.</td></tr>' +
+'<tr><td><b>Save Document</b></td><td><code>File &rarr; Save</code> or Quick Access Icon<br>Shortcut: <b><code>Ctrl + S</code></b></td><td>Overwrites the existing file on disk with the latest edits in RAM. If saving a brand-new document for the first time, Word automatically opens the <b>Save As</b> dialog.</td></tr>' +
+'<tr><td><b>Save As</b></td><td><code>File &rarr; Save As</code><br>Shortcut: <b><code>F12</code></b></td><td>Creates a <b>new copy</b> under a different file name, folder location, or file format (such as <code>.pdf</code>, <code>.doc</code>, <code>.rtf</code>, or <code>.txt</code>) while leaving the original file untouched.</td></tr>' +
+'<tr><td><b>Close vs. Exit</b></td><td><code>File &rarr; Close</code> (<b><code>Ctrl + W</code></b>)<br>vs. <code>Alt + F4</code> (Exit Application)</td><td><b>Close (<code>Ctrl + W</code>)</b> closes only the active document window (prompting <i>Save / Don\'t Save / Cancel</i> if unsaved) while keeping MS Word open. <b>Exit (<code>Alt + F4</code>)</b> shuts down the entire MS Word program.</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Common Word File Extensions</h2>' +
+'<ul>' +
+'<li><b><code>.docx</code>:</b> Default XML-based compressed Word Document format (Word 2007–present)—smaller, safer, and corruption-resistant.</li>' +
+'<li><b><code>.doc</code>:</b> Legacy binary Word 97–2003 document format.</li>' +
+'<li><b><code>.dotx</code>:</b> Reusable Word Template file (letterheads, invoices, resume layouts).</li>' +
+'<li><b><code>.pdf</code>:</b> Portable Document Format—locks fonts and page layout for read-only sharing and printing.</li>' +
+'<li><b><code>.rtf</code> / <code>.txt</code>:</b> Rich Text Format (cross-platform formatted text) and Plain Text (unformatted characters only).</li>' +
+'</ul>' +
+
+pc(
+  ['<b>Instant revisions without retyping:</b> Documents stored electronically can be reopened, updated, duplicated via <code>Save As</code>, and exported to PDF in seconds.',
+   '<b>Built-in crash protection:</b> AutoSave and AutoRecover periodically snapshot RAM changes to temporary recovery files.'],
+  ['<b>Volatility before saving:</b> Any edits made since the last <code>Ctrl + S</code> reside only in RAM and can be lost during sudden power outages or crashes.',
+   '<b>Format compatibility issues:</b> Newer <code>.docx</code> features (SmartArt, modern fonts) may render differently if saved down to legacy <code>.doc</code> or opened in older software.']
+)
+);
+
+/* TOPIC 2: EDITING TEXT — TOOLS, FORMATTING & BULLETS */
+add('Unit I','2. Editing Text: Editing Tools, Character Formatting & Bullets',
+'<h2>1. Core Text Editing &amp; Clipboard Tools</h2>' +
+'<p>Text editing involves inserting, selecting, moving, duplicating, and replacing words efficiently using keyboard shortcuts and the <b>Home</b> tab ribbon tools:</p>' +
+
+'<div class="tw"><table>' +
+'<tr><th>Editing Tool</th><th>Shortcut</th><th>Function &amp; Behavior</th></tr>' +
+'<tr><td><b>Cut</b></td><td><code>Ctrl + X</code></td><td>Removes selected text/object from its current location and places it onto the <b>Office Clipboard</b> (up to 24 items).</td></tr>' +
+'<tr><td><b>Copy</b></td><td><code>Ctrl + C</code></td><td>Duplicates selected text/object onto the Clipboard while keeping the original intact.</td></tr>' +
+'<tr><td><b>Paste &amp; Paste Special</b></td><td><code>Ctrl + V</code><br>(<code>Ctrl + Alt + V</code>)</td><td>Inserts Clipboard contents at the insertion cursor. <b>Paste Options</b> let you choose <i>Keep Source Formatting</i>, <i>Merge Formatting</i>, or <i>Keep Text Only</i>.</td></tr>' +
+'<tr><td><b>Undo &amp; Redo</b></td><td><code>Ctrl + Z</code> / <code>Ctrl + Y</code></td><td>Reverses the last editing action(s) step-by-step (<code>Undo</code>), or reapplies an undone action (<code>Redo</code>).</td></tr>' +
+'<tr><td><b>Find &amp; Replace</b></td><td><code>Ctrl + F</code> / <code>Ctrl + H</code></td><td>Searches the entire document for a word/phrase (<code>Ctrl + F</code>) and replaces single or all occurrences automatically (<code>Ctrl + H</code>), supporting Match Case and Whole Words Only.</td></tr>' +
+'<tr><td><b>Format Painter</b></td><td><code>Ctrl + Shift + C</code><br><code>Ctrl + Shift + V</code></td><td>Copies all font/paragraph formatting from selected text and applies it to another selection (double-clicking Format Painter locks it for multiple uses).</td></tr>' +
+'</table></div>' +
+
+'<h2>2. Character &amp; Font Formatting (Home &rarr; Font Group)</h2>' +
+'<ul>' +
+'<li><b>Font Family &amp; Size:</b> Typeface design (e.g., <i>Calibri, Times New Roman, Arial</i>) and size measured in <b>Points (pt)</b> where <code>72 pt = 1 inch</code> (shortcuts: <code>Ctrl + ]</code> increase by 1 pt, <code>Ctrl + [</code> decrease by 1 pt).</li>' +
+'<li><b>Font Styles:</b> <b>Bold (<code>Ctrl + B</code>)</b>, <i>Italic (<code>Ctrl + I</code>)</i>, <u>Underline (<code>Ctrl + U</code>)</u>, Strikethrough (<code><s>abc</s></code>), Subscript (<code>H<sub>2</sub>O</code> via <code>Ctrl + =</code>), and Superscript (<code>x<sup>2</sup></code> via <code>Ctrl + Shift + +</code>).</li>' +
+'<li><b>Change Case (<code>Shift + F3</code>):</b> Cycles selected text between <i>Sentence case</i>, <i>lowercase</i>, <i>UPPERCASE</i>, <i>Capitalize Each Word</i>, and <i>tOGGLE cASE</i>.</li>' +
+'<li><b>Text Highlight &amp; Font Color:</b> Applies a bright marker background behind text or changes the foreground glyph color, while <b>Clear All Formatting (<code>Ctrl + Spacebar</code>)</b> strips all styles back to Normal text.</li>' +
+'</ul>' +
+
+'<h2>3. Bulleted, Numbered &amp; Multilevel Lists</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="20" width="220" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="130" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">1. Bulleted List</text>' +
+'<text x="45" y="75" font-size="11.5" fill="#111">&bull; Monitor</text>' +
+'<text x="45" y="98" font-size="11.5" fill="#111">&bull; Keyboard</text>' +
+'<text x="45" y="121" font-size="11.5" fill="#111">&bull; Mouse</text>' +
+'<text x="130" y="155" text-anchor="middle" font-size="10" fill="#444">Unordered items (No sequence)</text>' +
+'<rect x="265" y="20" width="220" height="155" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="375" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1f6b33">2. Numbered List</text>' +
+'<text x="290" y="75" font-size="11.5" fill="#111">1. Open MS Word</text>' +
+'<text x="290" y="98" font-size="11.5" fill="#111">2. Type Document</text>' +
+'<text x="290" y="121" font-size="11.5" fill="#111">3. Save with Ctrl+S</text>' +
+'<text x="375" y="155" text-anchor="middle" font-size="10" fill="#444">Ordered steps / rankings</text>' +
+'<rect x="510" y="20" width="220" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="620" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#b36b00">3. Multilevel List</text>' +
+'<text x="530" y="75" font-size="11" fill="#111">1. Hardware (Level 1)</text>' +
+'<text x="550" y="96" font-size="11" fill="#1f6b33">a. CPU (Tab &rarr; Level 2)</text>' +
+'<text x="570" y="117" font-size="11" fill="#c0392b">i. ALU (Tab &rarr; Level 3)</text>' +
+'<text x="620" y="155" text-anchor="middle" font-size="10" fill="#444">Tab = Demote | Shift+Tab = Promote</text>' +
+'</svg>' +
+'<figcaption>Figure 1.2: Three List Structures in Word Processing (Bulleted, Numbered, and Hierarchical Multilevel Lists).</figcaption>' +
+'</figure>' +
+
+'<h2>4. Live Interactive Mini Word Formatting &amp; List Playground</h2>' +
+c('Select text below and test Bold, Italic, Underline, Highlight, Uppercase, or Bullet List formatting:',
+  '<div style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:10px">' +
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #eee">' +
+  '<button type="button" onclick="document.execCommand(\'bold\')" style="padding:4px 10px;font-weight:bold;cursor:pointer">B</button>' +
+  '<button type="button" onclick="document.execCommand(\'italic\')" style="padding:4px 10px;font-style:italic;cursor:pointer">I</button>' +
+  '<button type="button" onclick="document.execCommand(\'underline\')" style="padding:4px 10px;text-decoration:underline;cursor:pointer">U</button>' +
+  '<button type="button" onclick="document.execCommand(\'insertUnorderedList\')" style="padding:4px 10px;cursor:pointer">&bull; Bullets</button>' +
+  '<button type="button" onclick="document.execCommand(\'insertOrderedList\')" style="padding:4px 10px;cursor:pointer">1. Numbering</button>' +
+  '<button type="button" onclick="var el=document.getElementById(\'wp_pad\');el.innerText=el.innerText.toUpperCase();" style="padding:4px 10px;cursor:pointer">UPPERCASE</button>' +
+  '<button type="button" onclick="document.getElementById(\'wp_pad\').innerHTML=\'Highlight any word here and click <b>B</b>, <i>I</i>, <u>U</u>, or <b>&bull; Bullets</b> to practice Word editing tools!\';" style="padding:4px 10px;cursor:pointer">Reset</button>' +
+  '</div>' +
+  '<div id="wp_pad" contenteditable="true" style="min-height:60px;padding:8px;border:1px dashed #2f8d46;border-radius:4px;outline:none;color:#111">Highlight any word here and click <b>B</b>, <i>I</i>, <u>U</u>, or <b>&bull; Bullets</b> to practice Word editing tools!</div>' +
+  '</div>',
+  'Interactive Rich-Text Word Editing Simulator') +
+
+pc(
+  ['<b>High productivity &amp; consistency:</b> Find &amp; Replace updates hundreds of terms instantaneously, while Format Painter and Bullets give documents clean visual hierarchy.',
+   '<b>Error-free experimentation:</b> Multi-level Undo (<code>Ctrl + Z</code>) allows risk-free editing.'],
+  ['<b>Over-formatting clutter ("Ransom-note effect"):</b> Mixing too many fonts, colours, and highlight styles makes documents look unprofessional and hard to read.',
+   '<b>Hidden formatting codes:</b> Copying formatted text from webpages can paste unwanted background shading unless <i>Keep Text Only</i> is selected.']
+)
+);
+
+/* TOPIC 3: SPELL CHECKER, GRAMMAR & THESAURUS */
+add('Unit I','3. Spell Checker, Grammar Check & Proofing Tools',
+'<h2>1. How the Word Spell Checker Works</h2>' +
+'<p>The built-in <b>Spell Checker</b> (launched via <b><code>F7</code></b> or <code>Review &rarr; Spelling &amp; Grammar</code>) scans every word in the document against two lexicons: Word\'s built-in <b>Main Dictionary</b> (for the selected proofing language, such as English India / US / UK) and the user\'s editable <b>Custom Dictionary (<code>CUSTOM.DIC</code>)</b>.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="20" y="25" width="180" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="110" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Document Scanner</text>' +
+'<text x="110" y="78" text-anchor="middle" font-size="10.5" fill="#222">Tokenizes words &amp;</text>' +
+'<text x="110" y="95" text-anchor="middle" font-size="10.5" fill="#222">compares against</text>' +
+'<text x="110" y="112" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1f6b33">Main + Custom Dict</text>' +
+'<text x="110" y="148" text-anchor="middle" font-size="10" fill="#555">Shortcut: F7</text>' +
+'<line x1="200" y1="102" x2="235" y2="102" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="235" y="25" width="235" height="155" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="352" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. Visual Wavy Underlines</text>' +
+'<text x="352" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">Red Wavy Line: Spelling Error</text>' +
+'<text x="352" y="96" text-anchor="middle" font-size="9.5" fill="#444">(Word not found or repeated word)</text>' +
+'<text x="352" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a5fb4">Blue Double Underline: Grammar</text>' +
+'<text x="352" y="140" text-anchor="middle" font-size="9.5" fill="#444">(Subject-verb, punctuation, style)</text>' +
+'<line x1="470" y1="102" x2="505" y2="102" stroke="#2f8d46" stroke-width="2.5"/>' +
+'<rect x="505" y="25" width="225" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="617" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. User Resolution Actions</text>' +
+'<text x="617" y="78" text-anchor="middle" font-size="10.5" fill="#111">&bull; <b>Change / Change All</b></text>' +
+'<text x="617" y="98" text-anchor="middle" font-size="10.5" fill="#111">&bull; <b>Ignore Once / Ignore All</b></text>' +
+'<text x="617" y="118" text-anchor="middle" font-size="10.5" fill="#111">&bull; <b>Add to Dictionary</b></text>' +
+'<text x="617" y="142" text-anchor="middle" font-size="10" fill="#b36b00">+ AutoCorrect &amp; Thesaurus (Shift+F7)</text>' +
+'</svg>' +
+'<figcaption>Figure 1.3: Word Spell Checker &amp; Proofing Workflow showing Dictionary Lookup, Red/Blue Indicators, and Resolution Options.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Proofing Options &amp; Related Tools</h2>' +
+'<ul>' +
+'<li><b>Change vs. Change All:</b> <i>Change</i> replaces only the single highlighted misspelling; <i>Change All</i> fixes every occurrence of that same typo throughout the entire document.</li>' +
+'<li><b>Ignore Once vs. Ignore All:</b> Skips flagging a valid proper noun or technical acronym for the current session without modifying the dictionary.</li>' +
+'<li><b>Add to Dictionary:</b> Permanently saves specialized terms (company names, medical/local names) into <code>CUSTOM.DIC</code> so they are never flagged again.</li>' +
+'<li><b>AutoCorrect:</b> Automatically fixes common typos as you type (e.g., typing <code>teh</code> immediately turns into <code>the</code>, and <code>(c)</code> turns into <code>&copy;</code>).</li>' +
+'<li><b>Thesaurus (<code>Shift + F7</code>) &amp; Word Count (<code>Ctrl + Shift + G</code>):</b> Suggests synonyms/antonyms to improve vocabulary and reports exact page, word, character, and paragraph counts.</li>' +
+'</ul>' +
+
+'<h2>3. Interactive Mini Spell-Checker Demo</h2>' +
+c('Sample text with common typos: "Teh studnet recieved an excellant grade in Compter Science."',
+  '<div>' +
+  '<div id="sc_text" style="padding:8px;background:#fff;border:1px solid #ccc;border-radius:4px;margin-bottom:8px;color:#111">' +
+  '<span style="text-decoration:underline wavy #c0392b">Teh</span> <span style="text-decoration:underline wavy #c0392b">studnet</span> <span style="text-decoration:underline wavy #c0392b">recieved</span> an <span style="text-decoration:underline wavy #c0392b">excellant</span> grade in <span style="text-decoration:underline wavy #c0392b">Compter</span> Science.' +
+  '</div>' +
+  '<button type="button" onclick="document.getElementById(\'sc_text\').innerHTML=\'The student received an excellent grade in Computer Science. <b style=color:#1f6b33>&#10004; (5 Spelling Errors Fixed!)</b>\';" style="background:#2f8d46;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Run Spell Check &amp; Change All (F7)</button> ' +
+  '<button type="button" onclick="document.getElementById(\'sc_text\').innerHTML=\'<span style=\\\'text-decoration:underline wavy #c0392b\\\'>Teh</span> <span style=\\\'text-decoration:underline wavy #c0392b\\\'>studnet</span> <span style=\\\'text-decoration:underline wavy #c0392b\\\'>recieved</span> an <span style=\\\'text-decoration:underline wavy #c0392b\\\'>excellant</span> grade in <span style=\\\'text-decoration:underline wavy #c0392b\\\'>Compter</span> Science.\';" style="background:#666;color:#fff;border:0;padding:5px 12px;border-radius:4px;cursor:pointer">Reset Typos</button>' +
+  '</div>',
+  'Interactive Spell Checker Simulation') +
+
+pc(
+  ['<b>Instant real-time error detection:</b> Catches typographical mistakes, repeated words (<i>"the the"</i>), and grammatical errors while typing.',
+   '<b>Customizable vocabulary:</b> Adding domain jargon to <code>CUSTOM.DIC</code> adapts the spell checker to engineering, legal, or regional terminology.'],
+  ['<b>Cannot detect wrong-word homophones:</b> If you type <i>"Their going to loose the game"</i> instead of <i>"They\'re going to lose"</i>, every word is spelled validly in the dictionary and may pass basic spell checks.',
+   '<b>False positives on proper names &amp; acronyms:</b> Indian names, regional places, and new technical acronyms trigger red underlines until added to the dictionary.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit I (Word Processing)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Interactive Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - Office Automation Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
